@@ -28,6 +28,7 @@ const MOODS = {
   siege: { base: 0x0e0508, a: 0xc8501a, b: 0x7a1f1f },
   parketo: { base: 0x120a08, a: 0xb9652f, b: 0x5c7a4a },
   next: { base: 0x04051a, a: 0x2e3fd0, b: 0x6b2fd6 },
+  order: { base: 0x07041a, a: 0x4a2fd8, b: 0xc0581f },
   contact: { base: 0x06040f, a: 0x5b2bd6, b: 0xd9641f },
 };
 
@@ -1007,6 +1008,10 @@ export async function createScene(canvas, stageNames) {
       } else if (name === 'about') {
         camPts.push(new THREE.Vector3(14, 3, 13));
         lookPts.push(new THREE.Vector3(30, -3, -16));
+      } else if (name === 'order') {
+        /* rising out of the system: halfway to the contact overview */
+        camPts.push(new THREE.Vector3(portrait ? 30 : 46, portrait ? 110 : 80, portrait ? 120 : 84));
+        lookPts.push(new THREE.Vector3(0, 0, portrait ? -40 : -12));
       } else if (name === 'contact') {
         camPts.push(new THREE.Vector3(0, portrait ? 190 : 150, portrait ? 150 : 96));
         lookPts.push(new THREE.Vector3(0, 0, portrait ? -70 : -34));

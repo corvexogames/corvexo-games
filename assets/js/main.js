@@ -64,7 +64,7 @@ function updatePanels(dt) {
 /* one scroll gesture moves one stop. The about block can outgrow a phone screen, so it scrolls freely there */
 let snapStops = [];
 let gamesStop = 0;
-let freeZone = null;
+let freeZones = [];
 let gliding = false;
 let glideId = 0;
 let anchorY = 0;
@@ -76,14 +76,20 @@ const canSnap = () => !reducedMotion && innerHeight >= 560;
 const touchScreen = matchMedia('(pointer:coarse)').matches;
 
 function measureSnap() {
-  const head = document.querySelector('.about-head');
-  const values = document.querySelector('.values');
   const games = document.querySelector('.games-head');
-  const bottom = values.offsetTop + values.offsetHeight;
-  freeZone = bottom - head.offsetTop > vh - 110 ? { from: head.offsetTop - 90, to: bottom + 30 - vh } : null;
+  /* sections taller than the screen scroll freely between their top and bottom edges */
+  freeZones = [['.about-head', '.values'], ['.order-head', '.order-cta']].flatMap(([first, last]) => {
+    const a = document.querySelector(first);
+    const b = document.querySelector(last);
+    if (!a || !b) return [];
+    const top = a.getBoundingClientRect().top + scrollY;
+    const bottom = b.getBoundingClientRect().bottom + scrollY;
+    const stage = stageEls.indexOf(a.closest('[data-stage]'));
+    return bottom - top > vh - 110 ? [{ from: top - 90, to: bottom + 30 - vh, stage }] : [];
+  });
   gamesStop = games.offsetTop + (games.offsetHeight - vh) / 2;
-  const edges = freeZone ? [freeZone.from, freeZone.to] : [];
-  snapStops = [...stops.filter((_, i) => !freeZone || i !== 1), gamesStop, ...edges].sort((a, b) => a - b);
+  const edges = freeZones.flatMap((z) => [z.from, z.to]);
+  snapStops = [...stops.filter((_, i) => !freeZones.some((z) => z.stage === i)), gamesStop, ...edges].sort((a, b) => a - b);
 }
 
 function nextStop(y, dir) {
@@ -92,11 +98,11 @@ function nextStop(y, dir) {
 }
 
 function scrollsFreely(dir) {
-  if (!freeZone) return false;
   const y = scrollY;
-  const inside = y >= freeZone.from - 3 && y <= freeZone.to + 3;
-  const leaving = dir > 0 ? y >= freeZone.to - 3 : y <= freeZone.from + 3;
-  return inside && !leaving;
+  const zone = freeZones.find((z) => y >= z.from - 3 && y <= z.to + 3);
+  if (!zone) return false;
+  const leaving = dir > 0 ? y >= zone.to - 3 : y <= zone.from + 3;
+  return !leaving;
 }
 
 function stopGlide() {
@@ -246,7 +252,12 @@ addEventListener('scroll', () => {
 document.addEventListener('click', (e) => {
   const link = e.target.closest?.('a[href^="#"]');
   if (!link || !canSnap()) return;
-  const targets = { '#top': 0, '#about': freeZone ? freeZone.from : stops[1], '#games': gamesStop, '#contact': stops[stops.length - 1] };
+  const stageStop = (id) => {
+    const i = stageEls.findIndex((el) => el.id === id);
+    const zone = freeZones.find((z) => z.stage === i);
+    return i < 0 ? undefined : zone ? zone.from : stops[i];
+  };
+  const targets = { '#top': 0, '#about': stageStop('about'), '#games': gamesStop, '#order': stageStop('order'), '#contact': stops[stops.length - 1] };
   const top = link.dataset.stop ? stops[link.dataset.stop] : targets[link.getAttribute('href')];
   if (top === undefined) return;
   e.preventDefault();
