@@ -19,6 +19,7 @@
 <link rel="preload" href="assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.classList.add('js')</script>
+<script src="assets/js/i18n.js" defer></script>
 <script type="module" src="assets/js/main.js"></script>
 <script src="assets/js/stats.js" defer></script>
 </head>
@@ -45,12 +46,17 @@
 
 <header class="topbar">
   <a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#logo"/></svg><span>Corvexo Games</span></a>
-  <nav aria-label="Main">
-    <a href="#about">About</a>
-    <a href="#games">Games</a>
-    <a href="#contact">Contact</a>
-    <a class="cta" href="#order">Order<span class="nav-long"> a game</span></a>
-  </nav>
+  <div class="top-right">
+    <nav aria-label="Main">
+    <a href="#about" data-i18n="nav.about">About</a>
+    <a href="#games" data-i18n="nav.games">Games</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <a class="cta" href="#order"><span class="nav-long" data-i18n="nav.order">Order a game</span><span class="nav-short" data-i18n="nav.orderShort">Order</span></a>
+    </nav>
+    <label class="lang" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.9a15.700 15.700 0 0 0-1.4-3.600A8 8 0 0 1 18.900 8ZM12 4c.8 1.200 1.500 2.500 1.900 4h-3.800c.4-1.500 1.100-2.800 1.900-4ZM4.300 14a8 8 0 0 1 0-4h3.400a16.500 16.500 0 0 0 0 4Zm.8 2h2.900c.3 1.300.8 2.500 1.400 3.600A8 8 0 0 1 5.100 16ZM8 8H5.100a8 8 0 0 1 4.300-3.600C8.800 5.500 8.400 6.700 8 8Zm4 12c-.8-1.200-1.500-2.500-1.900-4h3.800c-.4 1.500-1.100 2.800-1.900 4Zm2.300-6H9.700a14.700 14.700 0 0 1 0-4h4.600a14.700 14.700 0 0 1 0 4Zm.3 5.600c.6-1.100 1.100-2.300 1.400-3.600h2.900a8 8 0 0 1-4.300 3.600ZM16.300 14a16.500 16.500 0 0 0 0-4h3.400a8 8 0 0 1 0 4Z"/></svg><span class="lang-code">EN</span><select aria-label="Language">
+      <option value="en">English</option><option value="ru">Русский</option><option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="fr">Français</option>
+    </select></label>
+  </div>
 </header>
 
 <nav class="rail" aria-label="Journey"></nav>
@@ -62,31 +68,31 @@
       <h1>Corvexo<small>Games</small></h1>
     </div>
     <div class="hero-foot">
-      <p>An independent studio crafting bright, casual mobile games — easy to pick up, fun to come back to.</p>
+      <p data-i18n="hero.text">An independent studio crafting bright, casual mobile games — easy to pick up, fun to come back to.</p>
       <div class="btns">
-        <a class="btn primary" href="#games">Our games</a>
-        <a class="btn" href="#order">Order your game</a>
+        <a class="btn primary" href="#games" data-i18n="hero.games">Our games</a>
+        <a class="btn" href="#order" data-i18n="hero.order">Order your game</a>
       </div>
     </div>
   </section>
 
-  <section class="about" id="about" data-stage="about" data-label="About">
+  <section class="about" id="about" data-stage="about" data-label="About" data-i18n-label="label.about">
     <div class="about-head reveal">
-      <p class="eyebrow">About us</p>
-      <h2>Small studio, big on fun</h2>
-      <p class="lead">Corvexo Games builds mobile games with Unity. We focus on polished, colourful experiences made for short sessions on the go — games that respect your time and your privacy.</p>
+      <p class="eyebrow" data-i18n="about.eyebrow">About us</p>
+      <h2 data-i18n="about.title">Small studio, big on fun</h2>
+      <p class="lead" data-i18n="about.lead">Corvexo Games builds mobile games with Unity. We focus on polished, colourful experiences made for short sessions on the go — games that respect your time and your privacy.</p>
     </div>
     <div class="values">
-      <div class="value tilt reveal"><svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 7 25 16 11 25Z"/></svg><h3>Simple to play</h3><p>Intuitive controls and quick sessions that anyone can enjoy.</p></div>
-      <div class="value tilt reveal"><svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c1.6 7.6 5.4 11.4 13 13-7.6 1.6-11.4 5.4-13 13-1.6-7.6-5.4-11.4-13-13 7.6-1.6 11.4-5.4 13-13Z"/></svg><h3>Crafted with care</h3><p>Hand-made levels, vivid visuals and smooth performance.</p></div>
-      <div class="value tilt reveal"><svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 27 7v8c0 7-4.6 11.6-11 14C9.600 26.600 5 22 5 15V7Z"/></svg><h3>Player-first</h3><p>Offline play, no account required and transparent data practices.</p></div>
+      <div class="value tilt reveal"><svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 7 25 16 11 25Z"/></svg><h3 data-i18n="about.v1t">Simple to play</h3><p data-i18n="about.v1p">Intuitive controls and quick sessions that anyone can enjoy.</p></div>
+      <div class="value tilt reveal"><svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c1.6 7.6 5.4 11.4 13 13-7.6 1.6-11.4 5.4-13 13-1.6-7.6-5.4-11.4-13-13 7.6-1.6 11.4-5.4 13-13Z"/></svg><h3 data-i18n="about.v2t">Crafted with care</h3><p data-i18n="about.v2p">Hand-made levels, vivid visuals and smooth performance.</p></div>
+      <div class="value tilt reveal"><svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 27 7v8c0 7-4.6 11.6-11 14C9.600 26.600 5 22 5 15V7Z"/></svg><h3 data-i18n="about.v3t">Player-first</h3><p data-i18n="about.v3p">Offline play, no account required and transparent data practices.</p></div>
     </div>
   </section>
 
   <div id="games">
     <div class="games-head reveal">
-      <p class="eyebrow">Our games</p>
-      <h2>Games</h2>
+      <p class="eyebrow" data-i18n="games.eyebrow">Our games</p>
+      <h2 data-i18n="games.title">Games</h2>
     </div>
 
     <section class="world" id="nebula-blast" data-stage="nebula" data-label="Nebula Blast">
@@ -97,9 +103,9 @@
             <span class="index">01<i>/04</i></span>
           </div>
           <h3>Nebula Blast</h3>
-          <ul class="tags"><li>Android</li><li>Arcade</li><li>Casual</li></ul>
-          <p>Travel through colourful nebulas, clear hand-crafted levels, collect stars and unlock new ball skins. Compete on the global leaderboard via Google Play Games — or just play offline.</p>
-          <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.Corevexo.NebulaBlast" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gplay"/></svg>Get it on Google Play</a>
+          <ul class="tags"><li>Android</li><li data-i18n="tag.arcade">Arcade</li><li data-i18n="tag.casual">Casual</li></ul>
+          <p data-i18n="nebula.desc">Travel through colourful nebulas, clear hand-crafted levels, collect stars and unlock new ball skins. Compete on the global leaderboard via Google Play Games — or just play offline.</p>
+          <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.Corevexo.NebulaBlast" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gplay"/></svg><span data-i18n="store.gplay">Get it on Google Play</span></a>
         </article>
       </div>
     </section>
@@ -111,11 +117,11 @@
             <span class="index">02<i>/04</i></span>
           </div>
           <h3>Little Orbit</h3>
-          <ul class="tags"><li>Android</li><li>iOS</li><li>Arcade</li><li>Roguelite</li></ul>
-          <p>Defend your tiny core against waves of space invaders. Pick upgrade cards each run, build up your orbiting defences, take down bosses and power up between runs in the Workshop.</p>
+          <ul class="tags"><li>Android</li><li>iOS</li><li data-i18n="tag.arcade">Arcade</li><li data-i18n="tag.roguelite">Roguelite</li></ul>
+          <p data-i18n="orbit.desc">Defend your tiny core against waves of space invaders. Pick upgrade cards each run, build up your orbiting defences, take down bosses and power up between runs in the Workshop.</p>
           <div class="btn-row">
-            <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.Corevexo.LittleOrbit" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gplay"/></svg>Get it on Google Play</a>
-            <a class="btn" href="https://apps.apple.com/app/id6833112524" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#apple"/></svg>Download on the App Store</a>
+            <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.Corevexo.LittleOrbit" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gplay"/></svg><span data-i18n="store.gplay">Get it on Google Play</span></a>
+            <a class="btn" href="https://apps.apple.com/app/id6833112524" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#apple"/></svg><span data-i18n="store.apple">Download on the App Store</span></a>
           </div>
         </article>
       </div>
@@ -128,11 +134,11 @@
             <span class="index">03<i>/04</i></span>
           </div>
           <h3>Orbital Siege</h3>
-          <ul class="tags"><li>Android</li><li>iOS</li><li>Tower Defense</li><li>Strategy</li></ul>
-          <p>Hold the line against an invading fleet of drones, fighters and cruisers. Place and upgrade towers across 20 maps in two sectors — orbital stations, asteroid fields and nebulas — and survive every wave.</p>
+          <ul class="tags"><li>Android</li><li>iOS</li><li data-i18n="tag.td">Tower Defense</li><li data-i18n="tag.strategy">Strategy</li></ul>
+          <p data-i18n="siege.desc">Hold the line against an invading fleet of drones, fighters and cruisers. Place and upgrade towers across 20 maps in two sectors — orbital stations, asteroid fields and nebulas — and survive every wave.</p>
           <div class="btn-row">
-            <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.Corevexo.OrbitalSiege" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gplay"/></svg>Get it on Google Play</a>
-            <a class="btn" href="https://apps.apple.com/app/id6828297151" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#apple"/></svg>Download on the App Store</a>
+            <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.Corevexo.OrbitalSiege" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gplay"/></svg><span data-i18n="store.gplay">Get it on Google Play</span></a>
+            <a class="btn" href="https://apps.apple.com/app/id6828297151" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#apple"/></svg><span data-i18n="store.apple">Download on the App Store</span></a>
           </div>
         </article>
       </div>
@@ -145,64 +151,64 @@
             <span class="index">04<i>/04</i></span>
           </div>
           <h3>Parketo</h3>
-          <ul class="tags"><li>Android</li><li>iOS</li><li>Parking</li><li>Puzzle</li></ul>
-          <p>Short parking puzzles with realistic car physics. Squeeze into tight spots, master reverse and parallel parking, score points for precision and fill your garage with new cars — from compact hatchbacks to long pickups and buses.</p>
+          <ul class="tags"><li>Android</li><li>iOS</li><li data-i18n="tag.parking">Parking</li><li data-i18n="tag.puzzle">Puzzle</li></ul>
+          <p data-i18n="parketo.desc">Short parking puzzles with realistic car physics. Squeeze into tight spots, master reverse and parallel parking, score points for precision and fill your garage with new cars — from compact hatchbacks to long pickups and buses.</p>
           <div class="btn-row">
-            <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.corvexo.Parketo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gplay"/></svg>Get it on Google Play</a>
-            <a class="btn" href="https://apps.apple.com/app/id6833424351" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#apple"/></svg>Download on the App Store</a>
+            <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.corvexo.Parketo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gplay"/></svg><span data-i18n="store.gplay">Get it on Google Play</span></a>
+            <a class="btn" href="https://apps.apple.com/app/id6833424351" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#apple"/></svg><span data-i18n="store.apple">Download on the App Store</span></a>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="next" data-stage="next" data-label="Next">
-      <p class="more reveal">More games are in development — stay tuned.</p>
+    <section class="next" data-stage="next" data-label="Next" data-i18n-label="label.next">
+      <p class="more reveal" data-i18n="next.more">More games are in development — stay tuned.</p>
     </section>
   </div>
 
-  <section class="order" id="order" data-stage="order" data-label="Order a game">
+  <section class="order" id="order" data-stage="order" data-label="Order a game" data-i18n-label="label.order">
     <div class="order-head reveal">
-      <p class="eyebrow">Work with us</p>
-      <h2>Have an idea for a game?</h2>
-      <p class="lead">We'll make it real. We create mobile games for phones and tablets — from the very first idea all the way to launch in the App Store and Google Play. No technical knowledge needed: you tell us what you want, we take care of the rest.</p>
+      <p class="eyebrow" data-i18n="order.eyebrow">Work with us</p>
+      <h2 data-i18n="order.title">Have an idea for a game?</h2>
+      <p class="lead" data-i18n="order.lead">We'll make it real. We create mobile games for phones and tablets — from the very first idea all the way to launch in the App Store and Google Play. No technical knowledge needed: you tell us what you want, we take care of the rest.</p>
     </div>
 
     <div class="services">
-      <div class="value tilt reveal"><svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 9h14a6 6 0 0 1 6 6v4a4.5 4.5 0 0 1-8.1 2.7L19.5 20h-7l-1.4 1.7A4.5 4.5 0 0 1 3 19v-4a6 6 0 0 1 6-6Z"/></svg><h3>Your game, start to finish</h3><p>Tell us your idea and we'll turn it into a finished game that people can download and play.</p></div>
-      <div class="value tilt reveal"><svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M4 4h12l13 13-12 12L4 16Zm7 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg><h3>A game for your business</h3><p>A fun game with your brand, products or mascot — a fresh way to attract customers and keep them coming back.</p></div>
-      <div class="value tilt reveal"><svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M19 2 6 18h8l-2 12 14-17h-8Z"/></svg><h3>Quick trial version</h3><p>A simple playable version in a few weeks, so you can see if your idea is fun before investing more.</p></div>
-      <div class="value tilt reveal"><svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M13 3a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm0 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12Zm7.5 14.5 3-3 6 6-3 3Z"/></svg><h3>Game testing</h3><p>Already have a game? We play it on many different phones, find bugs and spots where players get bored or confused, and give you a clear list of what to fix.</p></div>
-      <div class="value tilt reveal"><svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2c5.5 4.5 7.5 10 6.6 17H9.4C8.5 12 10.5 6.5 16 2ZM9 21l-4 7 6.5-2.5Zm14 0 4 7-6.5-2.5ZM13.5 23h5L16 30Z"/></svg><h3>Launch &amp; support</h3><p>We publish your game in the App Store and Google Play, keep it updated and help it earn money.</p></div>
+      <div class="value tilt reveal"><svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 9h14a6 6 0 0 1 6 6v4a4.5 4.5 0 0 1-8.1 2.7L19.5 20h-7l-1.4 1.7A4.5 4.5 0 0 1 3 19v-4a6 6 0 0 1 6-6Z"/></svg><h3 data-i18n="order.s1t">Your game, start to finish</h3><p data-i18n="order.s1p">Tell us your idea and we'll turn it into a finished game that people can download and play.</p></div>
+      <div class="value tilt reveal"><svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M4 4h12l13 13-12 12L4 16Zm7 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg><h3 data-i18n="order.s2t">A game for your business</h3><p data-i18n="order.s2p">A fun game with your brand, products or mascot — a fresh way to attract customers and keep them coming back.</p></div>
+      <div class="value tilt reveal"><svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M19 2 6 18h8l-2 12 14-17h-8Z"/></svg><h3 data-i18n="order.s3t">Quick trial version</h3><p data-i18n="order.s3p">A simple playable version in a few weeks, so you can see if your idea is fun before investing more.</p></div>
+      <div class="value tilt reveal"><svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M13 3a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm0 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12Zm7.5 14.5 3-3 6 6-3 3Z"/></svg><h3 data-i18n="order.s4t">Game testing</h3><p data-i18n="order.s4p">Already have a game? We play it on many different phones, find bugs and spots where players get bored or confused, and give you a clear list of what to fix.</p></div>
+      <div class="value tilt reveal"><svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2c5.5 4.5 7.5 10 6.6 17H9.4C8.5 12 10.5 6.5 16 2ZM9 21l-4 7 6.5-2.5Zm14 0 4 7-6.5-2.5ZM13.5 23h5L16 30Z"/></svg><h3 data-i18n="order.s5t">Launch &amp; support</h3><p data-i18n="order.s5p">We publish your game in the App Store and Google Play, keep it updated and help it earn money.</p></div>
     </div>
 
-    <h3 class="sub reveal">How it works</h3>
+    <h3 class="sub reveal" data-i18n="order.how">How it works</h3>
     <ol class="steps">
-      <li class="reveal"><strong>Tell us your idea</strong><span>A couple of sentences is enough to start.</span></li>
-      <li class="reveal"><strong>Get a plan and a price</strong><span>Free and with no obligation.</span></li>
-      <li class="reveal"><strong>Watch it come to life</strong><span>We regularly show you how your game is progressing.</span></li>
-      <li class="reveal"><strong>Launch</strong><span>Your game goes live in the stores — and we stay in touch.</span></li>
+      <li class="reveal"><strong data-i18n="order.st1t">Tell us your idea</strong><span data-i18n="order.st1p">A couple of sentences is enough to start.</span></li>
+      <li class="reveal"><strong data-i18n="order.st2t">Get a plan and a price</strong><span data-i18n="order.st2p">Free and with no obligation.</span></li>
+      <li class="reveal"><strong data-i18n="order.st3t">Watch it come to life</strong><span data-i18n="order.st3p">We regularly show you how your game is progressing.</span></li>
+      <li class="reveal"><strong data-i18n="order.st4t">Launch</strong><span data-i18n="order.st4p">Your game goes live in the stores — and we stay in touch.</span></li>
     </ol>
 
     <div class="order-cta reveal">
-      <p>We've already made <a href="#nebula-blast">Nebula Blast</a>, <a href="#little-orbit">Little Orbit</a>, <a href="#orbital-siege">Orbital Siege</a> and <a href="#parketo">Parketo</a> — yours could be next.</p>
-      <a class="btn primary big" href="mailto:corvexogames@gmail.com?subject=Game%20order&amp;body=Hi%20Corvexo%20team%21%0A%0AMy%20idea%20in%20a%20few%20words%3A%0A%0AWhat%20I%20need%20%28a%20full%20game%20/%20a%20game%20for%20my%20business%20/%20a%20quick%20trial%20version%20/%20game%20testing%20/%20launch%20and%20support%29%3A%0A%0ARough%20budget%3A%0A%0AWhen%20I%27d%20like%20it%20ready%3A%0A">Order your game</a>
+      <p data-i18n-html="order.proof">We've already made <a href="#nebula-blast">Nebula Blast</a>, <a href="#little-orbit">Little Orbit</a>, <a href="#orbital-siege">Orbital Siege</a> and <a href="#parketo">Parketo</a> — yours could be next.</p>
+      <a class="btn primary big" href="mailto:corvexogames@gmail.com?subject=Game%20order" data-i18n-mail="order.mail"><span data-i18n="order.cta">Order your game</span></a>
     </div>
   </section>
 
-  <section class="contact" id="contact" data-stage="contact" data-label="Contact">
+  <section class="contact" id="contact" data-stage="contact" data-label="Contact" data-i18n-label="label.contact">
     <div class="contact-body reveal">
-      <p class="eyebrow">Contact</p>
-      <h2>Let's talk</h2>
-      <p class="lead">Questions, feedback, bug reports, partnership inquiries or an order for your own game — we'd love to hear from you.</p>
+      <p class="eyebrow" data-i18n="contact.eyebrow">Contact</p>
+      <h2 data-i18n="contact.title">Let's talk</h2>
+      <p class="lead" data-i18n="contact.lead">Questions, feedback, bug reports, partnership inquiries or an order for your own game — we'd love to hear from you.</p>
       <a class="btn primary big" href="mailto:corvexogames@gmail.com">corvexogames@gmail.com</a>
     </div>
     <footer>
-      <span>© 2026 Corvexo Games. All rights reserved.</span>
+      <span data-i18n="footer.rights">© 2026 Corvexo Games. All rights reserved.</span>
       <span class="links">
-        <a href="support.html">Support</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
-        <a href="delete-data.html">Delete My Data</a>
+        <a href="support.html" data-i18n="footer.support">Support</a>
+        <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+        <a href="terms.html" data-i18n="footer.terms">Terms of Service</a>
+        <a href="delete-data.html" data-i18n="footer.delete">Delete My Data</a>
       </span>
     </footer>
   </section>

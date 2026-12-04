@@ -56,6 +56,15 @@ main{overflow-x:clip}
 .topbar nav a{padding:7px 15px;border-radius:999px;font-size:.88rem;color:var(--muted);transition:color .2s,background .2s}
 .topbar nav a:hover{color:var(--text);background:rgba(255,255,255,.08)}
 .topbar nav a{white-space:nowrap}
+.top-right{display:flex;align-items:center;gap:8px}
+.nav-short{display:none}
+.lang{position:relative;display:none;align-items:center;gap:6px;height:42px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:var(--glass);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font:600 .78rem/1 var(--display);color:var(--muted);cursor:pointer;transition:color .2s,border-color .2s}
+.js .lang{display:flex}
+.lang:hover,.lang:focus-within{color:var(--text);border-color:rgba(255,255,255,.35)}
+.lang svg{width:16px;height:16px;fill:currentColor;flex:none}
+/* the native list opens on top of the pill: full language names, phone-friendly picker */
+.lang select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
 .topbar nav a.cta{background:var(--ember);color:#0b0718;font-weight:600}
 .topbar nav a.cta:hover{background:#fdba74;color:#0b0718}
 
@@ -199,9 +208,6 @@ footer a:hover{color:var(--text)}
   .services,.steps{grid-template-columns:1fr;max-width:34rem}
   .services .value,.services .value:nth-child(4){grid-column:auto}
   .topbar nav a{padding:7px 11px;font-size:.82rem}
-}
-@media (max-width:480px){
-  .nav-long{display:none}
   .world{min-height:170vh}
   .world-stick,.world-stick.right{align-items:flex-end;justify-content:center;padding:84px 34px calc(18px + env(safe-area-inset-bottom,0px)) 16px;perspective:none}
   /* flat on phones: scroll-linked transforms and live blur over the canvas make the panel shake */
@@ -216,6 +222,18 @@ footer a:hover{color:var(--text)}
   .hero-foot .btns{width:100%;flex-wrap:nowrap}
   .hero-foot .btn{flex:1;justify-content:center;white-space:nowrap;padding-inline:12px}
   footer{flex-direction:column;align-items:center;text-align:center}
+}
+@media (max-width:480px){
+  .nav-long{display:none}
+  .nav-short{display:inline}
+  .top-right{gap:6px}
+  .topbar nav{gap:0;padding:3px}
+  .topbar nav a{padding:7px 8px;font-size:.78rem}
+  .lang{height:38px;padding:0 10px}
+  .lang svg{display:none}
+  /* About is the very next screen anyway: room for longer translations */
+  .topbar nav a[href="#about"]{display:none}
+  .hero-foot .btn{white-space:normal;text-align:center;line-height:1.25}
 }
 @media (max-height:560px){
   .world{min-height:auto}
